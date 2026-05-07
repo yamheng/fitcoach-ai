@@ -1,0 +1,32 @@
+# Render Blueprint：在 Render 控制台 "Blueprints" 里点 "New" → 连接本仓库即可一键部署。
+# 参考：https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: fitcoach-api
+    runtime: python
+    region: singapore          # 最靠近中国的 Render 区域
+    plan: free                 # 免费层（无访问 15 分钟休眠）
+    rootDir: backend
+    buildCommand: pip install --prefer-binary -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11"
+      - key: SECRET_KEY
+        generateValue: true    # Render 生成并注入，手动设置会覆盖
+      - key: CORS_ORIGINS
+        # 部署前端后把 Vercel 分配的域名填进来，例如：
+        # sync: false  + 控制台手动填 "https://fitcoach-xxx.vercel.app"
+        sync: false
+      # 若要用 Render 的 Postgres，去 Dashboard 创建 DB，并取消下面的注释：
+      # - key: DATABASE_URL
+      #   fromDatabase:
+      #     name: fitcoach-db
+      #     property: connectionString
+
+# databases:
+#   - name: fitcoach-db
+#     plan: free
+#     region: singapore

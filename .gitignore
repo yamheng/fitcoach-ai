@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.venv/
+env/
+
+# Build outputs
+dist/
+build/
+*.egg-info/
+
+# Data & models
+backend/fitcoach.db
+backend/fitcoach.db-journal
+backend/.secret_key
+ml/data/raw/
+ml/models/checkpoints/
+*.pth
+*.onnx
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Env
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Logs
+*.log
